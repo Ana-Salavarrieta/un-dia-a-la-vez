@@ -29,7 +29,7 @@
   border-bottom: 2px solid var(--ink);
 }
 .nav__inner { max-width: var(--maxw); margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-marker); font-size: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-marker); font-size: 20px; white-space: nowrap; }
 .brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; }
 .brand b { font-weight: 400; }
 .nav__toggle { margin-left: auto; background: none; border: 0; padding: 6px; color: var(--ink); display: none; }
@@ -38,7 +38,7 @@
 .nav__menu a:hover { background: var(--paper-2); }
 .nav__menu .btn { margin-left: 8px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav__toggle { display: inline-flex; }
   .nav__menu {
     position: absolute; left: 0; right: 0; top: 100%;
