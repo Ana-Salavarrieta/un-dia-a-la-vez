@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un día a la vez · Mockup del canal</title>
+  <meta name="description" content="Mockup del canal de video del cortometraje Un día a la vez.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/avatar.webp">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/canal.css">
+</head>
+<body class="yt">
+
+<div class="mock-ribbon">Mockup del canal · <a href="index.html">volver a la fanpage</a></div>
+
+<!-- Barra superior genérica -->
+<header class="topbar">
+  <div class="topbar__l">
+    <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a class="logo" href="index.html" aria-label="Volver a la fanpage">
+      <span class="logo__play" aria-hidden="true"></span><span class="logo__txt">corto<b>tube</b></span>
+    </a>
+  </div>
+  <div class="search" role="search">
+    <input type="search" placeholder="Buscar" aria-label="Buscar (decorativo)">
+    <span class="search__btn" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+  </div>
+  <div class="topbar__r">
+    <span class="me" aria-hidden="true">A</span>
+  </div>
+</header>
+
+<main class="channel">
+  <!-- Banner -->
+  <div class="banner">
+    <img src="assets/img/banner.webp" alt="Banner del canal: Carmen dibujada junto al título Un día a la vez." width="2560" height="420">
+  </div>
+
+  <!-- Cabecera del canal -->
+  <section class="ch-head">
+    <img class="ch-avatar" src="assets/img/avatar.webp" alt="Foto de perfil: el rostro de Carmen dibujado con marcador." width="160" height="160">
+    <div class="ch-info">
+      <h1>Un día a la vez</h1>
+      <p class="ch-meta"><b>@undiaalavez.corto</b> · Cortometraje · 10 videos</p>
+      <p class="ch-desc">Drama social sobre TCA, redes y recuperación. Producción Audiovisual, FADA, 2026. <a href="#" data-tab-go="tab-about">más</a></p>
+      <p class="ch-links"><a href="index.html">undiaalavez · fanpage</a> y 1 enlace más</p>
+      <div class="ch-actions">
+        <button class="sub" data-subscribe aria-pressed="false">Suscribirse</button>
+        <button class="ghost" data-play>▶ Ver el corto</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pestañas -->
+  <nav class="tabs" role="tablist" aria-label="Secciones del canal">
+    <button role="tab" id="t-home" aria-controls="tab-home" aria-selected="true">Inicio</button>
+    <button role="tab" id="t-videos" aria-controls="tab-videos" aria-selected="false" tabindex="-1">Videos</button>
+    <button role="tab" id="t-shorts" aria-controls="tab-shorts" aria-selected="false" tabindex="-1">Shorts</button>
+    <button role="tab" id="t-posts" aria-controls="tab-posts" aria-selected="false" tabindex="-1">Comunidad</button>
+    <button role="tab" id="t-about" aria-controls="tab-about" aria-selected="false" tabindex="-1">Acerca de</button>
+  </nav>
+
+  <!-- INICIO -->
+  <section id="tab-home" role="tabpanel" aria-labelledby="t-home" class="panel">
+    <article class="featured">
+      <button class="featured__player" data-play aria-label="Reproducir el cortometraje">
+        <img src="assets/img/thumbnail.webp" alt="Miniatura del corto: Carmen dibujada y el título en rojo y azul." width="1920" height="1080">
+        <span class="play-btn" aria-hidden="true"></span>
+        <span class="dur">3:43</span>
+      </button>
+      <div class="featured__txt">
+        <h2>UN DÍA A LA VEZ | Cortometraje (2026)</h2>
+        <p class="vmeta">Estreno · Producción Audiovisual, FADA</p>
+        <p>Carmen (16) maneja en secreto @jukysinfiltro, una cuenta que denuncia contenido que promueve estándares irreales. En su mente es una superheroína de crayón. En la vida real, su cuerpo le pide ayuda.</p>
+        <p>Guion: Ana Salavarrieta · Producción: Analía García · Dirección: Julieta Stark · Edición: Elín González</p>
+        <p class="cw-inline">⚠ Este corto aborda trastornos de la conducta alimentaria. Línea 155 (salud mental, gratuita, 24 h).</p>
+      </div>
+    </article>
+
+    <h3 class="row-title">Videos</h3>
+    <div class="vgrid">
+      <a class="vcard" href="#" data-play>
+        <span class="thumb"><img src="assets/img/thumbnail-sm.webp" alt="" loading="lazy"><span class="dur">3:43</span></span>
+        <span class="vtitle">UN DÍA A LA VEZ | Cortometraje (2026)</span>
+        <span class="vmeta">Corto completo</span>
+      </a>
+      <a class="vcard" href="#" data-sb-open="1">
+        <span class="thumb thumb--paper"><img src="assets/img/storyboard-02.webp" alt="" loading="lazy"><span class="dur">10 págs.</span></span>
+        <span class="vtitle">Storyboard completo · Escenas 1 a 9</span>
+        <span class="vmeta">Galería</span>
+      </a>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/escena-1.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Animación garabato: la superheroína</span>
+        <span class="vmeta">Detrás de cámaras</span>
+      </div>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/escena-3.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Así grabamos las voces en FADA</span>
+        <span class="vmeta">Detrás de cámaras</span>
+      </div>
+    </div>
+
+    <h3 class="row-title">Shorts</h3>
+    <div class="sgrid">
+      <div class="scard"><img src="assets/img/escena-4.webp" alt="" loading="lazy"><span>Toc, toc</span></div>
+      <div class="scard"><img src="assets/img/escena-6.webp" alt="" loading="lazy"><span>El espejo</span></div>
+      <div class="scard"><img src="assets/img/pj-carmen.webp" alt="" loading="lazy"><span>¿Quién es @jukysinfiltro?</span></div>
+      <div class="scard"><img src="assets/img/escena-9.webp" alt="" loading="lazy"><span>Ventana abierta</span></div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="tab-videos" role="tabpanel" aria-labelledby="t-videos" class="panel" hidden>
+    <div class="chips"><span class="chip is-on">Recientes</span><span class="chip">Populares</span><span class="chip">Más antiguos</span></div>
+    <div class="vgrid">
+      <a class="vcard" href="#" data-play>
+        <span class="thumb"><img src="assets/img/thumbnail-sm.webp" alt="" loading="lazy"><span class="dur">3:43</span></span>
+        <span class="vtitle">UN DÍA A LA VEZ | Cortometraje (2026)</span><span class="vmeta">Corto completo</span>
+      </a>
+      <a class="vcard" href="#" data-sb-open="1">
+        <span class="thumb thumb--paper"><img src="assets/img/storyboard-02.webp" alt="" loading="lazy"><span class="dur">10 págs.</span></span>
+        <span class="vtitle">Storyboard completo · Escenas 1 a 9</span><span class="vmeta">Galería</span>
+      </a>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/escena-1.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Animación garabato: la superheroína</span><span class="vmeta">Detrás de cámaras</span>
+      </div>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/escena-3.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Así grabamos las voces en FADA</span><span class="vmeta">Detrás de cámaras</span>
+      </div>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/pj-monstruo.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">El monstruo-balanza: de boceto a animación</span><span class="vmeta">Proceso</span>
+      </div>
+      <div class="vcard is-soon">
+        <span class="thumb"><img src="assets/img/og.jpg" alt="" loading="lazy" style="object-position:left"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Póster y miniatura: proceso de diseño</span><span class="vmeta">Proceso</span>
+      </div>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/escena-8.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Escena 8: escribir el reencuentro</span><span class="vmeta">Guion</span>
+      </div>
+      <div class="vcard is-soon">
+        <span class="thumb thumb--paper"><img src="assets/img/escena-5.webp" alt="" loading="lazy"><span class="badge">Próximamente</span></span>
+        <span class="vtitle">Carmen y Valeria: una amistad que lastima</span><span class="vmeta">Personajes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHORTS -->
+  <section id="tab-shorts" role="tabpanel" aria-labelledby="t-shorts" class="panel" hidden>
+    <div class="sgrid">
+      <div class="scard"><img src="assets/img/escena-4.webp" alt="" loading="lazy"><span>Toc, toc</span></div>
+      <div class="scard"><img src="assets/img/escena-6.webp" alt="" loading="lazy"><span>El espejo</span></div>
+      <div class="scard"><img src="assets/img/pj-carmen.webp" alt="" loading="lazy"><span>¿Quién es @jukysinfiltro?</span></div>
+      <div class="scard"><img src="assets/img/escena-9.webp" alt="" loading="lazy"><span>Ventana abierta</span></div>
+      <div class="scard"><img src="assets/img/escena-2.webp" alt="" loading="lazy"><span>Empanadas y tereré</span></div>
+      <div class="scard"><img src="assets/img/escena-7.webp" alt="" loading="lazy"><span>La vereda</span></div>
+    </div>
+  </section>
+
+  <!-- COMUNIDAD -->
+  <section id="tab-posts" role="tabpanel" aria-labelledby="t-posts" class="panel" hidden>
+    <div class="posts">
+      <article class="cpost">
+        <header><img src="assets/img/avatar.webp" alt=""><div><b>Un día a la vez</b><span>Comunidad</span></div></header>
+        <p>¡Ya está el póster oficial! ✦ Dibujado a mano, sobre papel arrugado, como la mente de Carmen.</p>
+        <img class="cpost__img" src="assets/img/poster.webp" alt="Póster del cortometraje." loading="lazy">
+        <footer>♡ Me gusta · 💬 Comentar</footer>
+      </article>
+      <article class="cpost">
+        <header><img src="assets/img/avatar.webp" alt=""><div><b>Un día a la vez</b><span>Comunidad</span></div></header>
+        <p>¿Cuál fue la escena que más te pegó?</p>
+        <div class="poll">
+          <button>La superheroína (esc. 1)</button>
+          <button>Toc, toc (esc. 4)</button>
+          <button>Luz blanca (esc. 8)</button>
+          <button>Ventana abierta (esc. 9)</button>
+        </div>
+        <footer>♡ Me gusta · 💬 Comentar</footer>
+      </article>
+      <article class="cpost">
+        <header><img src="assets/img/avatar.webp" alt=""><div><b>Un día a la vez</b><span>Comunidad</span></div></header>
+        <p>Si algo del corto te tocó de cerca: pedir ayuda es el primer día. En Paraguay, la <b>Línea 155</b> de salud mental es gratuita, confidencial y atiende las 24 h. Para adolescentes, también está el <b>147 Fono Ayuda</b>.</p>
+        <footer>♡ Me gusta · 💬 Comentar</footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACERCA DE -->
+  <section id="tab-about" role="tabpanel" aria-labelledby="t-about" class="panel" hidden>
+    <div class="about">
+      <div>
+        <h2>Descripción</h2>
+        <p>Canal oficial del cortometraje <b>Un día a la vez</b> (ficción, 3:43, drama social), realizado en el Taller de Producción Audiovisual de la carrera de Diseño Industrial, FADA, 2° periodo 2026.</p>
+        <p>Una adolescente obsesionada con denunciar en redes los trastornos alimentarios niega su propia anorexia, hasta que un colapso la obliga a quitarse la máscara y empezar a recuperarse, un día a la vez.</p>
+        <h2>Equipo</h2>
+        <p>Guion: Ana Salavarrieta<br>Producción: Analía García<br>Dirección: Julieta Stark<br>Edición: Elín González</p>
+      </div>
+      <aside>
+        <h2>Enlaces</h2>
+        <p><a href="index.html">Fanpage del corto</a></p>
+        <p><a href="https://drive.google.com/file/d/1SxlkQ0S8lYeodss2uECbvntC3d-MZajJ/view" target="_blank" rel="noopener">Ver el corto en Google Drive</a></p>
+        <h2>Más información</h2>
+        <p>Asunción, Paraguay<br>10 videos (mockup)</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor">
+  <div class="modal__box">
+    <button class="modal__close" data-close>✕ Cerrar</button>
+    <div class="modal__frame" id="modalFrame"></div>
+    <p class="modal__note" id="modalNote"></p>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Encuesta: marca la opción elegida
+  document.querySelectorAll(".poll button").forEach(function (b, _, all) {
+    b.addEventListener("click", function () {
+      all.forEach(function (x) { x.style.borderColor = ""; x.style.fontWeight = ""; });
+      b.style.borderColor = "#d8213f"; b.style.fontWeight = "700";
+    });
+  });
+  // "más" en la descripción abre la pestaña Acerca de
+  document.querySelectorAll("[data-tab-go]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var t = document.querySelector('[aria-controls="' + a.getAttribute("data-tab-go") + '"]');
+      if (t) { t.click(); t.scrollIntoView({ block: "start" }); }
+    });
+  });
+</script>
+</body>
+</html>
