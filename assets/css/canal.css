@@ -101,6 +101,7 @@ a.vcard:hover .vtitle { color: var(--red); }
 .cpost header div { display: flex; flex-direction: column; }
 .cpost header span { color: #606060; font-size: 12px; }
 .cpost p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+.cpost p a { color: #065fd4; }
 .cpost__img { width: 100%; max-width: 360px; border-radius: 10px; margin-bottom: 12px; }
 .cpost footer { color: #606060; font-size: 13px; }
 .poll { display: grid; gap: 8px; margin-bottom: 12px; }
