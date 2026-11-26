@@ -88,7 +88,11 @@
   var KEY = "udalv-muro";
   var seed = [
     { msg: "Hoy cerré la cuenta. Estoy aprendiendo de nuevo.", name: "Carmen" },
-    { msg: "¿Tomamos un helado después de la peli?", name: "Valeria" }
+    { msg: "¿Tomamos un helado después de la peli?", name: "Valeria" },
+    { msg: "Si leés esto y la estás pasando mal: contale a alguien hoy. Yo lo hice y no me arrepiento.", name: "@lu.undiaalavez" },
+    { msg: "Thiago, sos el mejor hermano del cine paraguayo 💙", name: "@team.thiago" },
+    { msg: "Le mandé el corto a mi mejor amiga. Hablamos tres horas.", name: "@desde.bogota" },
+    { msg: "Mamá Claudia no soltó la mano. Así se quiere.", name: "@mama.de.dos" }
   ];
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
@@ -120,6 +124,94 @@
       render();
       form.reset();
     });
+  }
+
+  // ---------- Club de fans: likes, teorías y encuesta (solo en este navegador) ----------
+  var CLUB = "udalv-club";
+  var club = (function () {
+    try { return JSON.parse(localStorage.getItem(CLUB)) || {}; } catch (e) { return {}; }
+  })();
+  club.likes = club.likes || {};
+  club.theories = club.theories || {};
+  function saveClub() {
+    try { localStorage.setItem(CLUB, JSON.stringify(club)); } catch (e) { /* sin almacenamiento */ }
+  }
+  function fmt(n) { return n.toLocaleString("es-PY"); }
+
+  document.querySelectorAll("[data-like]").forEach(function (b) {
+    var id = b.getAttribute("data-like");
+    var base = parseInt(b.getAttribute("data-count"), 10) || 0;
+    var label = b.querySelector("span");
+    function paint() {
+      var on = !!club.likes[id];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = fmt(base + (on ? 1 : 0));
+    }
+    b.addEventListener("click", function () {
+      club.likes[id] = !club.likes[id];
+      saveClub();
+      paint();
+    });
+    paint();
+  });
+
+  document.querySelectorAll("[data-theory]").forEach(function (t) {
+    var id = t.getAttribute("data-theory");
+    var yes = parseInt(t.getAttribute("data-yes"), 10) || 0;
+    var no = parseInt(t.getAttribute("data-no"), 10) || 0;
+    var fill = t.querySelector(".bar span");
+    var out = t.querySelector(".theory__vote small");
+    var btns = t.querySelectorAll("[data-v]");
+    function paint() {
+      var mine = club.theories[id];
+      var y = yes + (mine === "yes" ? 1 : 0), n = no + (mine === "no" ? 1 : 0);
+      var pct = Math.round((y / (y + n)) * 100);
+      fill.style.width = pct + "%";
+      out.textContent = pct + "% de acuerdo · " + fmt(y + n) + " votos";
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === mine ? "true" : "false"); });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-v");
+        club.theories[id] = club.theories[id] === v ? null : v;
+        saveClub();
+        paint();
+      });
+    });
+    paint();
+  });
+
+  var poll = document.getElementById("poll");
+  if (poll) {
+    var opts = poll.querySelectorAll("[data-opt]");
+    var totalEl = document.getElementById("pollTotal");
+    var pollNote = document.getElementById("pollNote");
+    var paintPoll = function () {
+      var total = 0, counts = [];
+      opts.forEach(function (o, i) {
+        counts[i] = (parseInt(o.getAttribute("data-base"), 10) || 0) + (club.poll === o.getAttribute("data-opt") ? 1 : 0);
+        total += counts[i];
+      });
+      opts.forEach(function (o, i) {
+        var pct = Math.round((counts[i] / total) * 100);
+        o.querySelector(".poll__fill").style.width = pct + "%";
+        o.querySelector("em").textContent = pct + "%";
+        var mine = club.poll === o.getAttribute("data-opt");
+        o.classList.toggle("is-mine", mine);
+        o.setAttribute("aria-pressed", mine ? "true" : "false");
+      });
+      totalEl.textContent = fmt(total);
+      pollNote.textContent = club.poll ? "¡Gracias por votar! Podés cambiar tu voto cuando quieras." : "Tocá una opción para votar.";
+    };
+    opts.forEach(function (o) {
+      o.addEventListener("click", function () {
+        var v = o.getAttribute("data-opt");
+        club.poll = club.poll === v ? null : v;
+        saveClub();
+        paintPoll();
+      });
+    });
+    paintPoll();
   }
 
   // ---------- Pestañas del canal ----------

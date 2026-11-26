@@ -256,3 +256,105 @@
 .footer nav a { font-weight: 600; text-decoration: none; font-size: 14px; }
 .footer nav a:hover { color: var(--red); }
 .footer__legal { max-width: var(--maxw); margin: 32px auto 0 !important; padding: 16px 20px 0; border-top: 1px dashed var(--line); font-size: 13px !important; }
+
+/* ===== Club de fans ===== */
+.pulse { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; text-decoration: none; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px 6px 8px; font-size: 14px; box-shadow: 3px 3px 0 var(--blue-soft); }
+.pulse u { color: var(--red); font-weight: 700; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+.pulse__faces { display: flex; }
+.pulse__faces i, .av { font-style: normal; display: grid; place-items: center; border-radius: 50%; color: #fff; font-family: var(--font-marker); background: var(--c, var(--ink)); border: 2px solid var(--ink); flex: none; }
+.pulse__faces i { width: 30px; height: 30px; font-size: 14px; margin-left: -8px; }
+.pulse__faces i:first-child { margin-left: 0; }
+
+.club-stats { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr) 2fr; gap: 14px; }
+.club-stats li { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px 18px; display: flex; flex-direction: column; }
+.club-stats b { font-family: var(--font-marker); font-weight: 400; font-size: 36px; line-height: 1.1; color: var(--blue); }
+.club-stats span { font-size: 14px; color: var(--ink-soft); }
+.club-stats__rule { background: var(--ink) !important; }
+.club-stats__rule b { color: var(--red-soft) !important; font-size: 26px !important; }
+.club-stats__rule span { color: #d6dfe1 !important; }
+.club-stats__rule a { color: #fff; font-weight: 700; }
+@media (max-width: 900px) { .club-stats { grid-template-columns: repeat(3, 1fr); } .club-stats__rule { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .club-stats b { font-size: 28px; } .club-stats li { padding: 12px; } }
+
+.feed { columns: 3 300px; column-gap: 18px; }
+.fan { break-inside: avoid; margin: 0 0 18px; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 16px 18px 12px; box-shadow: 4px 4px 0 var(--red-soft); }
+.fan--blue { box-shadow: 4px 4px 0 var(--blue-soft); }
+.fan--note { background: #fffbe0; box-shadow: 4px 4px 0 var(--ink); }
+.fan header { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.av { width: 42px; height: 42px; font-size: 18px; }
+.av--sm { width: 28px; height: 28px; font-size: 12px; }
+.fan header p { margin: 0; line-height: 1.25; }
+.fan header b { display: block; font-size: 15px; }
+.fan header span { font-size: 12.5px; color: var(--ink-soft); }
+.fan > p { margin: 0 0 12px; font-size: 15px; }
+.fan footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.rep { font-size: 13px; color: var(--ink-soft); }
+.chip { font-family: var(--font-hand); font-size: 15px; background: var(--paper-2); border-radius: 999px; padding: 1px 10px; }
+.chip--red { background: var(--red); color: #fff; margin-left: 6px; }
+.reply { display: flex; gap: 8px; align-items: flex-start; background: rgba(169, 214, 230, .3); border-radius: 10px; padding: 10px; margin: 0 0 12px; }
+.reply p { margin: 0; font-size: 14px; }
+.reply b { margin-right: 4px; }
+
+.like { background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 13.5px; color: var(--ink); transition: background .15s ease, color .15s ease; }
+.like:hover { background: var(--red-soft); }
+.like[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* Fan art */
+.arts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.art { margin: 0; background: #fff; border: 2px solid var(--ink); padding: 14px 14px 0; box-shadow: 0 18px 30px -20px rgba(29, 36, 39, .5); position: relative; transition: transform .2s ease; }
+.art:nth-child(3n+1) { transform: rotate(-1.6deg); }
+.art:nth-child(3n+2) { transform: rotate(1.2deg); }
+.art:nth-child(3n) { transform: rotate(-.6deg); }
+.art:hover { transform: rotate(0) translateY(-4px); }
+.art::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: var(--tape); transform: rotate(-3deg); }
+.art:nth-child(even)::before { background: rgba(243, 198, 207, .85); transform: rotate(4deg); }
+.art svg { width: 100%; height: auto; display: block; background: var(--paper); border-radius: 4px; }
+.art__hand { font-family: var(--font-hand); font-size: 22px; fill: var(--ink); }
+.art__marker { font-family: var(--font-marker); }
+.art figcaption { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: center; padding: 12px 2px 14px; }
+.art figcaption b { font-size: 15px; }
+.art figcaption span { grid-row: 2; font-family: var(--font-hand); font-size: 16px; color: var(--blue); }
+.art .like { grid-row: 1 / 3; grid-column: 2; }
+@media (max-width: 900px) { .arts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .arts { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
+
+/* Teorías */
+.theo-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: start; }
+.theories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.theory { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; }
+.theory--hot { box-shadow: 5px 5px 0 var(--red); }
+.theory__by { margin: 0; font-family: var(--font-hand); font-size: 17px; color: var(--blue); }
+.theory h3 { margin: 2px 0 8px; font-family: var(--font-marker); font-weight: 400; font-size: 23px; line-height: 1.15; }
+.theory > p:not(.theory__by) { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-soft); }
+.bar { height: 12px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; margin-top: auto; }
+.bar span { display: block; height: 100%; background: var(--blue); transition: width .4s ease; }
+.theory--hot .bar span { background: var(--red); }
+.theory__vote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.theory__vote button { background: var(--paper-2); border: 2px solid transparent; border-radius: 999px; padding: 4px 12px; font-size: 13.5px; font-weight: 600; }
+.theory__vote button:hover { border-color: var(--ink); }
+.theory__vote button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.theory__vote small { margin-left: auto; font-size: 13px; color: var(--ink-soft); }
+
+.side { display: grid; gap: 20px; }
+.poll, .agenda { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; box-shadow: 6px 6px 0 var(--blue-soft); }
+.poll h3, .agenda h3 { margin: 0; font-family: var(--font-marker); font-weight: 400; font-size: 26px; }
+.poll__meta { margin: 2px 0 14px; font-size: 13px; color: var(--ink-soft); }
+.poll__opts { display: grid; gap: 8px; }
+.poll__opt { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; text-align: left; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 9px 12px; }
+.poll__opt b, .poll__opt em { position: relative; z-index: 1; }
+.poll__opt em { font-style: normal; font-weight: 700; font-size: 14px; }
+.poll__fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--blue-soft); transition: width .5s ease; }
+.poll__opt.is-mine .poll__fill { background: var(--red-soft); }
+.poll__opt.is-mine b::after { content: " ✓ tu voto"; font-weight: 400; font-family: var(--font-hand); color: var(--red); }
+.poll__note { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+.agenda { box-shadow: 6px 6px 0 var(--red-soft); }
+.agenda ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.agenda li { display: grid; grid-template-columns: 62px 1fr; gap: 12px; align-items: start; }
+.agenda__d { font-family: var(--font-marker); font-size: 16px; text-align: center; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 4px; line-height: 1.1; }
+.agenda p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.agenda p b { display: block; color: var(--ink); font-size: 15px; }
+.agenda a { color: var(--red); font-weight: 700; }
+.club-note { margin: 22px 0 0; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 980px) { .theo-grid { grid-template-columns: 1fr; } .side { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .theories, .side { grid-template-columns: 1fr; } }
